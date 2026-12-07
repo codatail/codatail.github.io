@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/assets/css/board.acf7f27ef04ca34f0fff9062f583a9aa5abf6f7c15a076950a603f30436e2693.css">
+  <link rel="stylesheet" href="/assets/css/board.340f01afc94d4b7f0e5a8f8b8c84367d286ab61be7505147158820e796eb4c34.css">
   <script>
     
 
@@ -8369,9 +8369,9 @@
       <div class="tv">
         <div class="tv-stand">
           <span class="tv-floor-shadow" aria-hidden="true"></span>
+          <span class="tv-side" aria-hidden="true"></span>
+          <span class="tv-top" aria-hidden="true"></span>
           <div class="tv-cabinet">
-            <span class="tv-side" aria-hidden="true"></span>
-            <span class="tv-top" aria-hidden="true"></span>
             <div class="tv-bezel">
               <div class="tv-screen"
                    data-state="ready"
@@ -8409,7 +8409,7 @@
         <span class="still-hit"></span>
       </div>
       <div class="still still--mug">
-        <img src="/images/board/mug.webp" width="240" height="170" alt="" draggable="false">
+        <img src="/images/board/mug.webp" width="202" height="152" alt="" draggable="false">
         <canvas class="still-smoke" data-kind="steam"></canvas>
         <button class="still-hit still-coffee" type="button" aria-label="再抽 10 张卡片摆到桌上"></button>
       </div>
@@ -8418,7 +8418,7 @@
     
     <div class="lamp" aria-hidden="true">
       
-      <img class="lamp-photo" src="/images/board/lamp.webp" width="407" height="285" alt="" draggable="false">
+      <img class="lamp-photo" src="/images/board/lamp.webp" width="339" height="264" alt="" draggable="false">
       <span class="lamp-hit lamp-hit--low"></span>
       <span class="lamp-hit lamp-hit--up"></span>
       <div class="lamp-stand">
@@ -19750,7 +19750,7 @@
       var tilt = Math.sin(8 * Math.PI / 180);
       var mx = (ch * bh / 100) * tilt / 2 / bw * 100 + 1, my = (cw * bw / 100) * tilt / 2 / bh * 100 + 1;
       var obstacles = Array.prototype.map.call(
-        document.querySelectorAll('.folder, .suspect, .nav-card, .tv-cabinet, .tv-side, .lamp-hit'),
+        document.querySelectorAll('.folder, .suspect, .nav-card, .tv-cabinet, .tv-side, .tv-top, .lamp-hit'),
         function (el) {
           var r = el.getBoundingClientRect();
           return [(r.left - wr0.left) / bw * 100 - mx, (r.top - wr0.top) / bh * 100 - my, (r.right - wr0.left) / bw * 100 + mx, (r.bottom - wr0.top) / bh * 100 + my];
@@ -20337,7 +20337,7 @@
     function freeWallSpot(c) {   
       var br = box.getBoundingClientRect(), cw = c.offsetWidth, ch = c.offsetHeight;
       var rects = cards.filter(function (x) { return x !== c; }).map(function (x) { return x.getBoundingClientRect(); })
-        .concat(Array.prototype.map.call(document.querySelectorAll('.folder, .suspect, .nav-card, .tv-cabinet, .lamp-hit'), function (e) { return e.getBoundingClientRect(); }));
+        .concat(Array.prototype.map.call(document.querySelectorAll('.folder, .suspect, .nav-card, .tv-cabinet, .tv-top, .lamp-hit'), function (e) { return e.getBoundingClientRect(); }));
       var best = null, bestS = Infinity;
       for (var t = 0; t < 120 && bestS > 0; t++) {
         var x = rand(2, 98 - cw / br.width * 100), y = rand(4, 96 - ch / br.height * 100);
@@ -21218,7 +21218,7 @@
     
     
     function stepSteam(it, t, dt) {
-      var cx = it.w / 2, cy = it.h - 34, rx = 33, ry = 20;
+      var cx = it.w / 2, cy = it.h - 34, rx = 25, ry = 15;
       it.acc += dt;
       while (it.acc > .12) {
         it.acc -= .12;
@@ -21257,7 +21257,7 @@
     }
     function drawRipples(it, dt) {                           
       if (!it.ripples || !it.ripples.length) return;
-      var ctx = it.ctx, cx = it.w / 2, cy = it.h - 34, RX = 34, RY = 21;
+      var ctx = it.ctx, cx = it.w / 2, cy = it.h - 34, RX = 25.5, RY = 15.8;
       ctx.save();
       ctx.beginPath(); ctx.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2); ctx.clip();
       for (var i = it.ripples.length - 1; i >= 0; i--) {
@@ -21320,7 +21320,7 @@
           var cx = it.w / 2, cy = it.h - 34;
           for (var k = 0; k < 9; k++) {
             var a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * .7;
-            it.parts.push({ x: cx + Math.cos(a) * 30 * r, y: cy + Math.sin(a) * 18 * r, age: 0, life: 1.8 + Math.random() * 1.4, s: 8 + Math.random() * 7, k: .6 + Math.random() * .6 });
+            it.parts.push({ x: cx + Math.cos(a) * 23 * r, y: cy + Math.sin(a) * 14 * r, age: 0, life: 1.8 + Math.random() * 1.4, s: 8 + Math.random() * 7, k: .6 + Math.random() * .6 });
           }
         });
       }
@@ -21347,7 +21347,7 @@
     var gl2 = lc.getContext('webgl', { premultipliedAlpha: true, antialias: false });
     if (!gl || !gl2) return;                                   
 
-    var PX = 9 * 0.92;                                         
+    var PX = 9 * 0.92 * 0.906;                                 
     var TILT = 48 * Math.PI / 180, SIN = Math.sin(TILT), COS = Math.cos(TILT), PERSP = 1800;
     var EL = 42 * Math.PI / 180, CE = Math.cos(EL), SE = Math.sin(EL);   
     var CW = 960, CH = 700, BX = 480, BY = 420;                
@@ -21358,6 +21358,7 @@
       'precision highp float;',
       'uniform vec2 uRes; uniform float uScale; uniform vec2 uJit;',
       'uniform float uYaw; uniform vec3 uE; uniform vec3 uP2; uniform vec3 uDir; uniform float uOn;',
+      'uniform sampler2D uTex;',
       'const vec3 BTN = vec3(3.2, 1.4, 3.3);',
       '#define PI 3.14159265',
       'const float SH_R = 3.9, SH_L = 10.0;',
@@ -21410,6 +21411,12 @@
       'vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0., 1.); }',
       'vec3 shade(vec3 p, vec3 rd, vec3 n, float m){',
       '  vec3 alb = vec3(0.028, 0.029, 0.03) * (0.9 + 0.2*vnoise(p*40.0)); float rough = 0.62, f0 = 0.04; vec3 emi = vec3(0.0);',
+      '  if (m < 20.5 || (m > 21.5 && m < 22.5)) {',
+      '    vec3 tn = abs(n); tn /= (tn.x + tn.y + tn.z);',
+      '    vec3 tq = p * 0.06;',
+      '    vec3 tc = texture2D(uTex, tq.yz).rgb * tn.x + texture2D(uTex, tq.xz).rgb * tn.y + texture2D(uTex, tq.xy).rgb * tn.z;',
+      '    alb = pow(tc, vec3(2.2)) * 0.15; rough = 0.40; f0 = 0.25;',
+      '  }',
       '  if (m > 20.5 && m < 21.5) { alb = vec3(0.12); rough = 0.35; f0 = 0.5; }',
       '  else if (m > 22.5 && m < 23.5) { alb = vec3(0.82, 0.8, 0.75); rough = 0.9; }',
       '  else if (m > 23.5 && m < 24.5) { alb = vec3(0.05); emi = vec3(9.0, 7.2, 4.6) * uOn; }',
@@ -21492,20 +21499,64 @@
     var U, U2;
     try { U = program(gl, LAMP_FS); U2 = program(gl2, LIGHT_FS); } catch (e) { if (window.console) console.warn('lamp:', e); return; }
 
+    
+    var lampTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, lampTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([92, 92, 94, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.uniform1i(U('uTex'), 0);
+    var steelImg = new Image();
+    steelImg.onload = function () {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, lampTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, steelImg);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      drawLamp(true);
+    };
+    steelImg.src = "/images/board/lamp-steel.webp";
+
     lampEl.appendChild(cv);
     scene.appendChild(lc);
     document.documentElement.classList.add('lamp-live-on');    
 
     
     var geo = {};
+    function updateLightClip() {                                  
+      var tvCab = document.querySelector('.tv-cabinet');
+      if (!tvCab || !tvCab.offsetWidth) { lc.style.clipPath = ''; return; }
+      var tr = tvCab.getBoundingClientRect();
+      var x = tr.left - geo.sl, y = tr.top - geo.st;
+      var sx = tr.width / 350, sy = tr.height / 226;
+      var pts = [
+        [7.9, 2.2], [41.9, -17.8], [44.5, -19.0], [47.2, -19.8], [50, -20],
+        [368, -20], [372.1, -19.5], [376.0, -17.9], [379.3, -15.3],
+        [381.9, -12.0], [383.5, -8.1], [384, -4],
+        [384, 190], [383.5, 194.1], [381.9, 198.0], [379.3, 201.3], [376.1, 203.8],
+        [342.1, 223.8], [338.5, 225.3], [334, 226],
+        [16, 226], [11.9, 225.5], [8.0, 223.9], [4.7, 221.3], [2.1, 218.0], [0.5, 214.1], [0, 210],
+        [0, 16], [0.5, 11.9], [2.1, 8.0], [4.7, 4.7]
+      ];
+      var outer = 'M0 0 H' + geo.sw.toFixed(1) + ' V' + geo.sh.toFixed(1) + ' H0 Z';
+      var hole = 'M' + pts.map(function (p) { return (x + p[0] * sx).toFixed(1) + ' ' + (y + p[1] * sy).toFixed(1); }).join(' L') + ' Z';
+      lc.style.clipPath = 'path(evenodd, "' + outer + ' ' + hole + '")';
+    }
     function measure() {
       var sr = scene.getBoundingClientRect(), dr = deskView.getBoundingClientRect(), lr = lampEl.getBoundingClientRect();
       geo.dt = dr.top - sr.top;                                  
       geo.cx = dr.left - sr.left + dr.width / 2;                 
-      geo.depth = 420;                                           
+      geo.depth = 318;                                           
       geo.sl = sr.left; geo.st = sr.top; geo.sw = sr.width; geo.sh = sr.height;
       var base = screenToWorld(lr.left - sr.left, lr.top - sr.top);
       geo.base = [base[0], 0, base[2]];                          
+      updateLightClip();
     }
     function screenToWorld(x, y) {                                
       if (y < geo.dt) return [x - geo.cx, (geo.dt - y) / CE, 0, 'wall'];
