@@ -53,9 +53,9 @@
   
   
   
-  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.2819b08745746f332263fa54847af837c1ee4f97fe0b80b8bbdf5f46560f418c.css" integrity="sha256-KBmwh0V0bzMiY/pUhHr4N8HuT5f&#43;C4C4u99fRlYPQYw=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.a6f9d7e98d7d1d114172b30141e27968a07fd08253725d63cafeed09861cb1be.css" integrity="sha256-pvnX6Y19HRFBcrMBQeJ5aKB/0IJTcl1jyv7tCYYcsb4=" crossorigin="anonymous">
 
-  <script src="https://codatail.github.io/assets/js/main.min.2e5c8150aff1de75a29548ec2025099dd68de5c5dadaa5301af1f91e2998f2bd.js" integrity="sha256-LlyBUK/x3nWilUjsICUJndaN5cXa2qUwGvH5HimY8r0=" crossorigin="anonymous"></script>
+  <script src="https://codatail.github.io/assets/js/main.min.193fb83eb86a50a57e0b441f64e690d1e6aae576586a07625e9841053b61e689.js" integrity="sha256-GT&#43;4PrhqUKV&#43;C0QfZOaQ0eaq5XZYagdiXphBBTth5ok=" crossorigin="anonymous"></script>
   
   <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
   
@@ -87,35 +87,20 @@
   
 <style>
 .markdown-body .film-img{display:block;margin:1.6em 0;text-align:center;line-height:0}
-.markdown-body p.film-img-p{margin:0}
-.markdown-body .film-img-link{display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:8px;transition:transform .35s ease,box-shadow .35s ease}
-.markdown-body .film-img img{display:block;max-width:100%;height:auto;margin:0;border-radius:6px;background:none;box-shadow:none}
+.markdown-body p:has(> .film-img:only-child){margin:0}
+.markdown-body .film-img-link{display:block;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45);transition:transform .35s ease,box-shadow .35s ease}
+.markdown-body .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
+.markdown-body .film-img img{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:0;background:none;box-shadow:none}
+ 
+.markdown-body .film-img.is-landscape .film-img-link{width:100%}
  
 .markdown-body .film-img.is-portrait .film-img-link,
-.markdown-body .film-img.is-square .film-img-link{border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-portrait img{width:min(270px,62vw)}
-.markdown-body .film-img.is-square img{width:min(340px,72vw)}
-.markdown-body .film-img.is-portrait .film-img-link:hover,
-.markdown-body .film-img.is-square .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
- 
-.markdown-body .film-img.is-landscape .film-img-link{max-width:86%;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-landscape img{max-height:420px;width:auto}
- 
-.markdown-body .film-gallery{display:grid;gap:8px;width:86%;margin:1.6em auto;grid-template-columns:repeat(3,1fr)}
-.markdown-body .film-gallery.g-2,.markdown-body .film-gallery.g-4{grid-template-columns:repeat(2,1fr)}
-.markdown-body .film-gallery.g-2.all-portrait{width:62%}
-.markdown-body .film-gallery .film-img,.markdown-body .film-gallery p.film-img-p{margin:0;height:100%}
-.markdown-body .film-gallery .film-img .film-img-link{width:100%;max-width:100%;transform:none;height:100%;padding:0;background:none;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-gallery .film-img.film-img img{width:100%;height:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;border-radius:0;transition:transform .5s ease}
-.markdown-body .film-gallery.all-portrait .film-img img{aspect-ratio:3/4}
-.markdown-body .film-gallery .film-img .film-img-link:hover img{transform:scale(1.04)}
+.markdown-body .film-img.is-square .film-img-link{width:min(100%,var(--img-w),calc(64vh * var(--img-r)))}
  
 .markdown-body .film-video{text-align:center}
 .markdown-body .film-video video{max-width:86%!important;max-height:440px;width:auto;margin:0 auto;border-radius:6px}
 @media screen and (max-width:767px){
-  .markdown-body .film-img.is-landscape .film-img-link,.markdown-body .film-gallery,.markdown-body .film-video video{max-width:100%!important;width:100%}
-  .markdown-body .film-gallery.g-2.all-portrait{width:100%}
-  .markdown-body .film-gallery{gap:6px}
+  .markdown-body .film-video video{max-width:100%!important;width:100%}
 }
  
 .film-lb{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(18,14,10,.9);opacity:0;transition:opacity .25s ease;cursor:zoom-out}
@@ -133,23 +118,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.querySelector('.markdown-body');
   if (!body) return;
-  
-  var kids = Array.prototype.slice.call(body.children), run = [];
-  function flush() {
-    if (run.length > 1) {
-      var g = document.createElement('div');
-      g.className = 'film-gallery g-' + Math.min(run.length, 5);
-      if (run.every(function (p) { return p.firstElementChild.classList.contains('is-portrait'); })) g.classList.add('all-portrait');
-      run[0].parentNode.insertBefore(g, run[0]);
-      run.forEach(function (p) { g.appendChild(p); });
-    }
-    run = [];
-  }
-  kids.forEach(function (el) {
-    var only = el.tagName === 'P' && el.children.length === 1 && el.firstElementChild.classList.contains('film-img') && !el.textContent.trim();
-    if (only) { el.classList.add('film-img-p'); run.push(el); } else flush();
-  });
-  flush();
   
   var links = Array.prototype.slice.call(body.querySelectorAll('a.film-img-link'));
   if (!links.length) return;
@@ -174,36 +142,32 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-</head><body><header class="header-container layout-block layout-padding">
-  <div class="header-inner content-padding-large soft-size--large soft-style--box">
+</head><body><header class="header-container layout-block">
+  <div class="header-inner">
     <div class="header-logo">
       <a href="https://codatail.github.io/"><h1>长尾之尾</h1></a>
       <p class="header-logo-decs">林中多歧路而殊途同归。🛤️</p>
     </div>
-    <nav class="header-nav">
-      <div class="header-nav--btn">
+    <nav class="header-nav" aria-label="主导航">
+      <div class="header-nav--btn" role="button" tabindex="0" aria-label="展开菜单">
         <div class="btn-item"></div>
         <div class="btn-item"></div>
         <div class="btn-item"></div>
       </div>
       <div class="header-nav--list">
         <div>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/grave" title="">📖 book</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/board/" title="">🗺️ board</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/about" title="">🐿️ About</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/404" title="">🚧 404</a>
+          <a class="list-item" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
+          <a class="list-item" href="/grave" title="">📖 book</a>
+          <a class="list-item nav-item--board" href="/board/" title="">🗺️ board</a>
+          <a class="list-item" href="/about" title="">🐿️ About</a>
+          <a class="list-item" href="/404" title="">🚧 404</a>
           
         </div>
       </div>
     </nav>
   </div>
-</header><main id="content">
+</header>
+<main id="content">
     
 
     <div class="single-container layout-block">
@@ -246,31 +210,45 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>还有一部华丽的假期没看。</p>
 <blockquote class="tweetref-card">
   <a class="tr-head" href="/film/2024-02-09-1755834577741049951/"><span class="tr-mark">↪ 引用</span><span class="tr-title">首尔之春</span><span class="tr-date">2024-02-09</span></a>
-  <div class="tr-body">《首尔之春》看完觉得韩国这类题材其实蛮商业片的，意思就是有些变得陈词滥调了起来。<br>
+  <div class="tr-body tr-has-media"><div class="tr-lead">《首尔之春》看完觉得韩国这类题材其实蛮商业片的，意思就是有些变得陈词滥调了起来。<br>
 就像这张海报一样，明确的正反派面相，好人坏人一目了然。<br>
-从商业的角度上看，非常成功，剧情紧凑，冲突激烈，但缺乏新意也是意料之中。</div>
+从商业的角度上看，非常成功，剧情紧凑，冲突激烈，但缺乏新意也是意料之中。</div><div class="tr-media tr-first-media is-portrait"><a class="tr-media-link" href="/film/2024-02-09-1755834577741049951/" style="--img-w:837px;--img-r:0.697500"><img src="/film/2024-02-09-1755834577741049951/1755834577741049951-1.webp" width="837" height="1200" alt="" loading="lazy"></a></div></div>
   <button class="tr-more" type="button" hidden>展开全文</button>
-  <a class="tr-thumbs" href="/film/2024-02-09-1755834577741049951/"><span class="tr-thumb"><img src="/film/2024-02-09-1755834577741049951/1755834577741049951-1_hu_b85549d365bfea1a.webp" width="60" height="60" alt="" loading="lazy"></span></a>
 </blockquote><style>
-.tweetref-card{margin:12px 0 16px!important;padding:12px 16px!important;border-left:4px solid var(--theme-text-active,#009688)!important;border-radius:0 8px 8px 0;background:var(--theme-bg-primary,#f5f8fa);color:var(--theme-text-primary,#3e3e5f)!important;font-size:.92em}
+.tweetref-card{--tr-vh:42;margin:12px 0 16px!important;padding:12px 16px!important;border-left:4px solid var(--theme-text-active,#009688)!important;border-radius:0 8px 8px 0;background:var(--theme-bg-primary,#f5f8fa);color:var(--theme-text-primary,#3e3e5f)!important;font-size:.92em}
 .tweetref-card .tr-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px;text-decoration:none!important;color:inherit!important}
 .tweetref-card .tr-mark{color:var(--theme-text-active,#009688);font-weight:600}
 .tweetref-card .tr-title{font-weight:600}
 .tweetref-card .tr-date{color:var(--theme-text-low,#aeacb1);font-size:.9em}
 .tweetref-card .tr-head:hover .tr-title{text-decoration:underline}
-.tweetref-card .tr-body{position:relative;overflow:hidden;line-height:1.7}
-.tweetref-card .tr-body>:last-child{margin-bottom:0}
+.tweetref-card .tr-body{position:relative;line-height:1.7}
+.tweetref-card .tr-body>:last-child,.tweetref-card .tr-lead>:last-child,.tweetref-card .tr-rest>:last-child{margin-bottom:0}
 .tweetref-card .tr-body p{margin-bottom:.6em}
-.tweetref-card.is-folded .tr-body{max-height:11.5em}
-.tweetref-card.is-folded .tr-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5em;background:linear-gradient(transparent,var(--theme-bg-primary,#f5f8fa))}
-.tweetref-card .tr-more{margin-top:6px;padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:.9em;color:var(--theme-text-active,#009688)}
-.tweetref-card .tr-thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;text-decoration:none!important}
-.tweetref-card .tr-thumb{position:relative;display:block;width:60px;height:60px;border-radius:4px;overflow:hidden;background:var(--theme-bg-shadow,#ddd)}
-.tweetref-card .tr-thumb img{display:block;width:100%;height:100%;object-fit:cover;margin:0!important;box-shadow:none!important}
-.tweetref-card .tr-thumb.is-video::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;background:rgba(0,0,0,.25)}
+ 
+.tweetref-card.is-folded .tr-body:not(.tr-has-media){max-height:11.5em;overflow:hidden}
+.tweetref-card.is-folded .tr-body:not(.tr-has-media)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5em;pointer-events:none;background:linear-gradient(transparent,var(--theme-bg-primary,#f5f8fa))}
+ 
+.tweetref-card .tr-lead{position:relative}
+.tweetref-card.is-folded .tr-lead.is-clamped{max-height:11.5em;overflow:hidden}
+.tweetref-card.is-folded .tr-lead.is-clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5em;pointer-events:none;background:linear-gradient(transparent,var(--theme-bg-primary,#f5f8fa))}
+.tweetref-card.is-folded .tr-rest{display:none}
+.tweetref-card.is-folded .tr-first-media{margin-bottom:0}
+ 
+.tweetref-card .tr-media{display:block;margin:.85em 0;line-height:0}
+.tweetref-card .tr-body>.tr-media:first-child{margin-top:0}
+.tweetref-card .tr-media-link{position:relative;display:block;max-width:100%;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45);text-decoration:none!important;transition:transform .35s ease,box-shadow .35s ease}
+.tweetref-card .tr-media-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
+.tweetref-card .tr-media.is-portrait .tr-media-link,
+.tweetref-card .tr-media.is-square .tr-media-link{width:min(100%,var(--img-w),calc(var(--tr-vh) * 1vh * var(--img-r)))}
+.tweetref-card .tr-media.is-landscape .tr-media-link{width:min(100%,calc(var(--tr-vh) / 64 * 100%))}
+.tweetref-card .tr-media.is-fallback .tr-media-link{width:fit-content}
+.tweetref-card .tr-media img{display:block;width:100%;max-width:100%;height:auto;margin:0!important;padding:0;border-radius:0;background:none!important;box-shadow:none!important}
+.tweetref-card .tr-media.is-fallback img{width:auto;max-height:calc(var(--tr-vh) * 1vh)}
+.tweetref-card .tr-media.is-video .tr-media-link::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;background:rgba(0,0,0,.25);text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.tweetref-card .tr-more{margin-top:8px;padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:.9em;color:var(--theme-text-active,#009688)}
 </style>
 <script>
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tweetref-card').forEach(function(c){var b=c.querySelector('.tr-body'),m=c.querySelector('.tr-more');c.classList.add('is-folded');if(b.scrollHeight<=b.clientHeight+4){c.classList.remove('is-folded');return}m.hidden=false;m.onclick=function(){var f=c.classList.toggle('is-folded');m.textContent=f?'展开全文':'收起'}})});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tweetref-card').forEach(function(c){var b=c.querySelector('.tr-body'),m=c.querySelector('.tr-more');if(!b||!m)return;if(b.classList.contains('tr-has-media')){var l=b.querySelector('.tr-lead'),r=b.querySelector('.tr-rest'),cl=false;if(l){c.classList.add('is-folded');l.classList.add('is-clamped');cl=l.scrollHeight>l.clientHeight+4;if(!cl)l.classList.remove('is-clamped')}if(!cl&&!r){c.classList.remove('is-folded');return}c.classList.add('is-folded');m.hidden=false;m.onclick=function(){var f=c.classList.toggle('is-folded');m.textContent=f?'展开全文':'收起'};return}c.classList.add('is-folded');if(b.scrollHeight<=b.clientHeight+4){c.classList.remove('is-folded');return}m.hidden=false;m.onclick=function(){var f=c.classList.toggle('is-folded');m.textContent=f?'展开全文':'收起'}})});
 </script>
 <p><a href="https://x.com/codatail/status/1767905019989557538" target="_blank" rel="noopener">查看原推</a></p>
 
@@ -464,7 +442,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     <a href="https://github.com/miiiku/hugo-theme-kagome" target="_blank" rel="noopener noreferrer author">kagome</a>
   </p>
 
-  <p>
+  <p class="footer-theme-bar">
     <a href="javascript:;" id="theme-light">🌞 浅色</a>
     <a href="javascript:;" id="theme-dark">🌛 深色</a>
     <a href="javascript:;" id="palette-toggle">🎨 切换配色</a>

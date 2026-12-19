@@ -55,9 +55,9 @@
   
   
   
-  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.2819b08745746f332263fa54847af837c1ee4f97fe0b80b8bbdf5f46560f418c.css" integrity="sha256-KBmwh0V0bzMiY/pUhHr4N8HuT5f&#43;C4C4u99fRlYPQYw=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.a6f9d7e98d7d1d114172b30141e27968a07fd08253725d63cafeed09861cb1be.css" integrity="sha256-pvnX6Y19HRFBcrMBQeJ5aKB/0IJTcl1jyv7tCYYcsb4=" crossorigin="anonymous">
 
-  <script src="https://codatail.github.io/assets/js/main.min.2e5c8150aff1de75a29548ec2025099dd68de5c5dadaa5301af1f91e2998f2bd.js" integrity="sha256-LlyBUK/x3nWilUjsICUJndaN5cXa2qUwGvH5HimY8r0=" crossorigin="anonymous"></script>
+  <script src="https://codatail.github.io/assets/js/main.min.193fb83eb86a50a57e0b441f64e690d1e6aae576586a07625e9841053b61e689.js" integrity="sha256-GT&#43;4PrhqUKV&#43;C0QfZOaQ0eaq5XZYagdiXphBBTth5ok=" crossorigin="anonymous"></script>
   
   <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
   
@@ -89,35 +89,20 @@
   
 <style>
 .markdown-body .film-img{display:block;margin:1.6em 0;text-align:center;line-height:0}
-.markdown-body p.film-img-p{margin:0}
-.markdown-body .film-img-link{display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:8px;transition:transform .35s ease,box-shadow .35s ease}
-.markdown-body .film-img img{display:block;max-width:100%;height:auto;margin:0;border-radius:6px;background:none;box-shadow:none}
+.markdown-body p:has(> .film-img:only-child){margin:0}
+.markdown-body .film-img-link{display:block;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45);transition:transform .35s ease,box-shadow .35s ease}
+.markdown-body .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
+.markdown-body .film-img img{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:0;background:none;box-shadow:none}
+ 
+.markdown-body .film-img.is-landscape .film-img-link{width:100%}
  
 .markdown-body .film-img.is-portrait .film-img-link,
-.markdown-body .film-img.is-square .film-img-link{border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-portrait img{width:min(270px,62vw)}
-.markdown-body .film-img.is-square img{width:min(340px,72vw)}
-.markdown-body .film-img.is-portrait .film-img-link:hover,
-.markdown-body .film-img.is-square .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
- 
-.markdown-body .film-img.is-landscape .film-img-link{max-width:86%;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-landscape img{max-height:420px;width:auto}
- 
-.markdown-body .film-gallery{display:grid;gap:8px;width:86%;margin:1.6em auto;grid-template-columns:repeat(3,1fr)}
-.markdown-body .film-gallery.g-2,.markdown-body .film-gallery.g-4{grid-template-columns:repeat(2,1fr)}
-.markdown-body .film-gallery.g-2.all-portrait{width:62%}
-.markdown-body .film-gallery .film-img,.markdown-body .film-gallery p.film-img-p{margin:0;height:100%}
-.markdown-body .film-gallery .film-img .film-img-link{width:100%;max-width:100%;transform:none;height:100%;padding:0;background:none;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-gallery .film-img.film-img img{width:100%;height:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;border-radius:0;transition:transform .5s ease}
-.markdown-body .film-gallery.all-portrait .film-img img{aspect-ratio:3/4}
-.markdown-body .film-gallery .film-img .film-img-link:hover img{transform:scale(1.04)}
+.markdown-body .film-img.is-square .film-img-link{width:min(100%,var(--img-w),calc(64vh * var(--img-r)))}
  
 .markdown-body .film-video{text-align:center}
 .markdown-body .film-video video{max-width:86%!important;max-height:440px;width:auto;margin:0 auto;border-radius:6px}
 @media screen and (max-width:767px){
-  .markdown-body .film-img.is-landscape .film-img-link,.markdown-body .film-gallery,.markdown-body .film-video video{max-width:100%!important;width:100%}
-  .markdown-body .film-gallery.g-2.all-portrait{width:100%}
-  .markdown-body .film-gallery{gap:6px}
+  .markdown-body .film-video video{max-width:100%!important;width:100%}
 }
  
 .film-lb{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(18,14,10,.9);opacity:0;transition:opacity .25s ease;cursor:zoom-out}
@@ -135,23 +120,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.querySelector('.markdown-body');
   if (!body) return;
-  
-  var kids = Array.prototype.slice.call(body.children), run = [];
-  function flush() {
-    if (run.length > 1) {
-      var g = document.createElement('div');
-      g.className = 'film-gallery g-' + Math.min(run.length, 5);
-      if (run.every(function (p) { return p.firstElementChild.classList.contains('is-portrait'); })) g.classList.add('all-portrait');
-      run[0].parentNode.insertBefore(g, run[0]);
-      run.forEach(function (p) { g.appendChild(p); });
-    }
-    run = [];
-  }
-  kids.forEach(function (el) {
-    var only = el.tagName === 'P' && el.children.length === 1 && el.firstElementChild.classList.contains('film-img') && !el.textContent.trim();
-    if (only) { el.classList.add('film-img-p'); run.push(el); } else flush();
-  });
-  flush();
   
   var links = Array.prototype.slice.call(body.querySelectorAll('a.film-img-link'));
   if (!links.length) return;
@@ -176,36 +144,32 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-</head><body><header class="header-container layout-block layout-padding">
-  <div class="header-inner content-padding-large soft-size--large soft-style--box">
+</head><body><header class="header-container layout-block">
+  <div class="header-inner">
     <div class="header-logo">
       <a href="https://codatail.github.io/"><h1>长尾之尾</h1></a>
       <p class="header-logo-decs">林中多歧路而殊途同归。🛤️</p>
     </div>
-    <nav class="header-nav">
-      <div class="header-nav--btn">
+    <nav class="header-nav" aria-label="主导航">
+      <div class="header-nav--btn" role="button" tabindex="0" aria-label="展开菜单">
         <div class="btn-item"></div>
         <div class="btn-item"></div>
         <div class="btn-item"></div>
       </div>
       <div class="header-nav--list">
         <div>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/grave" title="">📖 book</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/board/" title="">🗺️ board</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/about" title="">🐿️ About</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/404" title="">🚧 404</a>
+          <a class="list-item" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
+          <a class="list-item" href="/grave" title="">📖 book</a>
+          <a class="list-item nav-item--board" href="/board/" title="">🗺️ board</a>
+          <a class="list-item" href="/about" title="">🐿️ About</a>
+          <a class="list-item" href="/404" title="">🚧 404</a>
           
         </div>
       </div>
     </nav>
   </div>
-</header><main id="content">
+</header>
+<main id="content">
     
 
     <div class="single-container layout-block">
@@ -249,18 +213,18 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>昨天刚看完的时候并没有多少感觉。</p>
 <p>一个话剧女明星在年龄危机的时刻要演一部关于年龄危机的戏，又刚好目睹年轻粉丝意外身亡，给她留下阴影，最终她战胜阴影，抛下一切，烂醉如泥，即兴表演，反而赢得满堂喝彩的故事。</p>
 <p>再看看影评，都在夸</p>
-<p><span class="film-img is-portrait"><a href="/film/2023-06-12-1668194692859838464/1668194692859838464-1.webp" class="film-img-link" data-w="500" data-h="750"><img src="/film/2023-06-12-1668194692859838464/1668194692859838464-1.webp" width="500" height="750" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-portrait"><a href="/film/2023-06-12-1668194692859838464/1668194692859838464-1.webp" class="film-img-link" data-w="500" data-h="750" style="--img-w:500px;--img-r:0.666667"><img src="/film/2023-06-12-1668194692859838464/1668194692859838464-1.webp" width="500" height="750" alt="" loading="lazy"></a></span></p>
 <p>这部片中女主的即兴表演，她的疯狂，她的放飞自我。</p>
 <p>但&hellip;是这样吗？为何总觉得有什么地方怪怪的呢？</p>
 <p>直到今天我翻了翻差评（这部片影评不多），有豁然开朗之感。</p>
 <p>是啊，女主是话剧剧组中最大牌的明星，彻彻底底的权力关系的上位者，可以说所有人都围着她打转。<br>
 在这样的环境中来表现女主如何绝望，</p>
-<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194695820845056-1.webp" class="film-img-link" data-w="731" data-h="179"><img src="/film/2023-06-12-1668194692859838464/1668194695820845056-1.webp" width="731" height="179" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194695820845056-1.webp" class="film-img-link" data-w="731" data-h="179" style="--img-w:731px;--img-r:4.083799"><img src="/film/2023-06-12-1668194692859838464/1668194695820845056-1.webp" width="731" height="179" alt="" loading="lazy"></a></span></p>
 <p>如何与年龄、与自我、与阴影、与其他人的漠不关心做斗争，不是很可笑的一件事么？</p>
 <p>回看开头部分，事实上导演已亲自指明了这点。<br>
 在目睹年轻女粉丝被撞身亡后，看似剧组其他人毫不在意准备去吃饭，只有女主吃不下还痛斥其他人。<br>
 当她要求话剧里男主角（卡萨维茨饰演）陪自己喝酒时，男人选择了离开。</p>
-<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194698882850816-1.webp" class="film-img-link" data-w="1200" data-h="675"><img src="/film/2023-06-12-1668194692859838464/1668194698882850816-1.webp" width="1200" height="675" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194698882850816-1.webp" class="film-img-link" data-w="1200" data-h="675" style="--img-w:1200px;--img-r:1.777778"><img src="/film/2023-06-12-1668194692859838464/1668194698882850816-1.webp" width="1200" height="675" alt="" loading="lazy"></a></span></p>
 <p>他看清了女主是带着戏如此作为，她才是对一切都漠不关心的那个人。<br>
 明白了这点，再看这部电影就非常有趣了。<br>
 女主既是电影的主角，也是戏中戏的主角。电影中她不断向周围人索取关注与爱，与导演制片演员关系都不清不楚。<br>
@@ -268,7 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>更有意思的是，她不断胡闹，乱演，在舞台上直接问场务要火柴点烟，命令降下的幕布升起来，结果这样的试演结束后，观众评价还算可以！</p>
 <p>最终首演之夜，成为了她完全即兴的舞台，喝到站都站不起来，把原本严肃的剧情变为了喜剧，最终大获成功。<br>
 所有人都对她赞叹不已，我却只看到一种巨大的讽刺。</p>
-<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194703668551682-1.webp" class="film-img-link" data-w="1200" data-h="675"><img src="/film/2023-06-12-1668194692859838464/1668194703668551682-1.webp" width="1200" height="675" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-06-12-1668194692859838464/1668194703668551682-1.webp" class="film-img-link" data-w="1200" data-h="675" style="--img-w:1200px;--img-r:1.777778"><img src="/film/2023-06-12-1668194692859838464/1668194703668551682-1.webp" width="1200" height="675" alt="" loading="lazy"></a></span></p>
 <p>当观众对“即兴”、“打破第四面墙”不断给予肯定的时候，这些内容也就成为一种新的陈词滥调。</p>
 <p>首演之夜这部1977年的电影放到现在来看也毫不过时，不，应该说是超越时代的作品。<br>
 从影评区到电影再到戏中戏，导演想表达的意味在当下现实中得到完美复现。<br>
@@ -465,7 +429,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <a href="https://github.com/miiiku/hugo-theme-kagome" target="_blank" rel="noopener noreferrer author">kagome</a>
   </p>
 
-  <p>
+  <p class="footer-theme-bar">
     <a href="javascript:;" id="theme-light">🌞 浅色</a>
     <a href="javascript:;" id="theme-dark">🌛 深色</a>
     <a href="javascript:;" id="palette-toggle">🎨 切换配色</a>

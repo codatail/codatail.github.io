@@ -55,9 +55,9 @@
   
   
   
-  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.2819b08745746f332263fa54847af837c1ee4f97fe0b80b8bbdf5f46560f418c.css" integrity="sha256-KBmwh0V0bzMiY/pUhHr4N8HuT5f&#43;C4C4u99fRlYPQYw=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://codatail.github.io/assets/css/style.min.a6f9d7e98d7d1d114172b30141e27968a07fd08253725d63cafeed09861cb1be.css" integrity="sha256-pvnX6Y19HRFBcrMBQeJ5aKB/0IJTcl1jyv7tCYYcsb4=" crossorigin="anonymous">
 
-  <script src="https://codatail.github.io/assets/js/main.min.2e5c8150aff1de75a29548ec2025099dd68de5c5dadaa5301af1f91e2998f2bd.js" integrity="sha256-LlyBUK/x3nWilUjsICUJndaN5cXa2qUwGvH5HimY8r0=" crossorigin="anonymous"></script>
+  <script src="https://codatail.github.io/assets/js/main.min.193fb83eb86a50a57e0b441f64e690d1e6aae576586a07625e9841053b61e689.js" integrity="sha256-GT&#43;4PrhqUKV&#43;C0QfZOaQ0eaq5XZYagdiXphBBTth5ok=" crossorigin="anonymous"></script>
   
   <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
   
@@ -89,35 +89,20 @@
   
 <style>
 .markdown-body .film-img{display:block;margin:1.6em 0;text-align:center;line-height:0}
-.markdown-body p.film-img-p{margin:0}
-.markdown-body .film-img-link{display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:8px;transition:transform .35s ease,box-shadow .35s ease}
-.markdown-body .film-img img{display:block;max-width:100%;height:auto;margin:0;border-radius:6px;background:none;box-shadow:none}
+.markdown-body p:has(> .film-img:only-child){margin:0}
+.markdown-body .film-img-link{display:block;max-width:100%;margin:0 auto;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45);transition:transform .35s ease,box-shadow .35s ease}
+.markdown-body .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
+.markdown-body .film-img img{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:0;background:none;box-shadow:none}
+ 
+.markdown-body .film-img.is-landscape .film-img-link{width:100%}
  
 .markdown-body .film-img.is-portrait .film-img-link,
-.markdown-body .film-img.is-square .film-img-link{border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-portrait img{width:min(270px,62vw)}
-.markdown-body .film-img.is-square img{width:min(340px,72vw)}
-.markdown-body .film-img.is-portrait .film-img-link:hover,
-.markdown-body .film-img.is-square .film-img-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(60,40,20,.5)}
- 
-.markdown-body .film-img.is-landscape .film-img-link{max-width:86%;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-img.is-landscape img{max-height:420px;width:auto}
- 
-.markdown-body .film-gallery{display:grid;gap:8px;width:86%;margin:1.6em auto;grid-template-columns:repeat(3,1fr)}
-.markdown-body .film-gallery.g-2,.markdown-body .film-gallery.g-4{grid-template-columns:repeat(2,1fr)}
-.markdown-body .film-gallery.g-2.all-portrait{width:62%}
-.markdown-body .film-gallery .film-img,.markdown-body .film-gallery p.film-img-p{margin:0;height:100%}
-.markdown-body .film-gallery .film-img .film-img-link{width:100%;max-width:100%;transform:none;height:100%;padding:0;background:none;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,40,20,.45)}
-.markdown-body .film-gallery .film-img.film-img img{width:100%;height:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;border-radius:0;transition:transform .5s ease}
-.markdown-body .film-gallery.all-portrait .film-img img{aspect-ratio:3/4}
-.markdown-body .film-gallery .film-img .film-img-link:hover img{transform:scale(1.04)}
+.markdown-body .film-img.is-square .film-img-link{width:min(100%,var(--img-w),calc(64vh * var(--img-r)))}
  
 .markdown-body .film-video{text-align:center}
 .markdown-body .film-video video{max-width:86%!important;max-height:440px;width:auto;margin:0 auto;border-radius:6px}
 @media screen and (max-width:767px){
-  .markdown-body .film-img.is-landscape .film-img-link,.markdown-body .film-gallery,.markdown-body .film-video video{max-width:100%!important;width:100%}
-  .markdown-body .film-gallery.g-2.all-portrait{width:100%}
-  .markdown-body .film-gallery{gap:6px}
+  .markdown-body .film-video video{max-width:100%!important;width:100%}
 }
  
 .film-lb{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(18,14,10,.9);opacity:0;transition:opacity .25s ease;cursor:zoom-out}
@@ -135,23 +120,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.querySelector('.markdown-body');
   if (!body) return;
-  
-  var kids = Array.prototype.slice.call(body.children), run = [];
-  function flush() {
-    if (run.length > 1) {
-      var g = document.createElement('div');
-      g.className = 'film-gallery g-' + Math.min(run.length, 5);
-      if (run.every(function (p) { return p.firstElementChild.classList.contains('is-portrait'); })) g.classList.add('all-portrait');
-      run[0].parentNode.insertBefore(g, run[0]);
-      run.forEach(function (p) { g.appendChild(p); });
-    }
-    run = [];
-  }
-  kids.forEach(function (el) {
-    var only = el.tagName === 'P' && el.children.length === 1 && el.firstElementChild.classList.contains('film-img') && !el.textContent.trim();
-    if (only) { el.classList.add('film-img-p'); run.push(el); } else flush();
-  });
-  flush();
   
   var links = Array.prototype.slice.call(body.querySelectorAll('a.film-img-link'));
   if (!links.length) return;
@@ -176,36 +144,32 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-</head><body><header class="header-container layout-block layout-padding">
-  <div class="header-inner content-padding-large soft-size--large soft-style--box">
+</head><body><header class="header-container layout-block">
+  <div class="header-inner">
     <div class="header-logo">
       <a href="https://codatail.github.io/"><h1>长尾之尾</h1></a>
       <p class="header-logo-decs">林中多歧路而殊途同归。🛤️</p>
     </div>
-    <nav class="header-nav">
-      <div class="header-nav--btn">
+    <nav class="header-nav" aria-label="主导航">
+      <div class="header-nav--btn" role="button" tabindex="0" aria-label="展开菜单">
         <div class="btn-item"></div>
         <div class="btn-item"></div>
         <div class="btn-item"></div>
       </div>
       <div class="header-nav--list">
         <div>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/grave" title="">📖 book</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/board/" title="">🗺️ board</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/about" title="">🐿️ About</a>
-          
-          <a class="list-item soft-size--small soft-style--hover soft-style--active" href="/404" title="">🚧 404</a>
+          <a class="list-item" href="/categories/%E7%94%B5%E5%BD%B1/" title="">🎞️ film</a>
+          <a class="list-item" href="/grave" title="">📖 book</a>
+          <a class="list-item nav-item--board" href="/board/" title="">🗺️ board</a>
+          <a class="list-item" href="/about" title="">🐿️ About</a>
+          <a class="list-item" href="/404" title="">🚧 404</a>
           
         </div>
       </div>
     </nav>
   </div>
-</header><main id="content">
+</header>
+<main id="content">
     
 
     <div class="single-container layout-block">
@@ -250,11 +214,11 @@ document.addEventListener('DOMContentLoaded', function () {
 这使得改编比较容易，游戏里印象最深的场景故事翻拍完事。<br>
 这部美剧第一集就做的很好，开场逃亡的那段基本还原游戏。燃烧的房子、路过求助的一家、撞车&hellip;<br>
 去年荷兰弟拍的神秘海域啥玩意。</p>
-<p><span class="film-img is-portrait"><a href="/film/2023-05-27-1662453035254304772/1662453035254304772-1.webp" class="film-img-link" data-w="810" data-h="1200"><img src="/film/2023-05-27-1662453035254304772/1662453035254304772-1_hu_39080cd401b945ff.webp" width="640" height="948" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-portrait"><a href="/film/2023-05-27-1662453035254304772/1662453035254304772-1.webp" class="film-img-link" data-w="810" data-h="1200" style="--img-w:810px;--img-r:0.675000"><img src="/film/2023-05-27-1662453035254304772/1662453035254304772-1.webp" width="810" height="1200" alt="" loading="lazy"></a></span></p>
 <p>第二集，开头拓展世界观，中规中矩。就是刚发现感染情况并且有部分感染者在外面，二话不说建议轰炸城市&hellip;&hellip;😅结尾处强行倒计时时刻没啥意思。</p>
 <p>忽然想起，昨天刚看完的陀老的《罪与罚》的结尾部分也有个类似设定，是主角的一个梦。<br>
 200年前写的控制人类的瘟疫设定，思想性完爆当下商业化刻奇丧尸。</p>
-<p><span class="film-img is-portrait"><a href="/film/2023-05-27-1662453035254304772/1662801730214703105-1.webp" class="film-img-link" data-w="773" data-h="900"><img src="/film/2023-05-27-1662453035254304772/1662801730214703105-1_hu_c8fe18aed79a7042.webp" width="640" height="745" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-portrait"><a href="/film/2023-05-27-1662453035254304772/1662801730214703105-1.webp" class="film-img-link" data-w="773" data-h="900" style="--img-w:773px;--img-r:0.858889"><img src="/film/2023-05-27-1662453035254304772/1662801730214703105-1.webp" width="773" height="900" alt="" loading="lazy"></a></span></p>
 <p>喔😯！第三集改编得很好啊🤔️<br>
 比尔和弗兰克的爱情。<br>
 游戏里面是只有比尔出现，侧面描写。这既是电子游戏的劣势所在（视角难以彻底更换），也是带着镣铐跳舞的典范。<br>
@@ -270,7 +234,7 @@ em&hellip;可能为第二季铺垫吧，不过我不会看第二季。🙃</p>
 游戏 DLC 是通关之后的补充，拓展世界观。剧版强行在关键剧情处插入这段剧情，完全毁掉了 part 1 的基调。<br>
 本来剧情就赶，又将乔尔和艾丽的很多培养亲情的剧情砍了，两人关系刚成长到父女就匆匆快进到受伤。<br>
 看了下豆瓣分集短评，大家普遍有同感&hellip;</p>
-<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663192753369649154-1.webp" class="film-img-link" data-w="627" data-h="92"><img src="/film/2023-05-27-1662453035254304772/1663192753369649154-1.webp" width="627" height="92" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663192753369649154-1.webp" class="film-img-link" data-w="627" data-h="92" style="--img-w:627px;--img-r:6.815217"><img src="/film/2023-05-27-1662453035254304772/1663192753369649154-1.webp" width="627" height="92" alt="" loading="lazy"></a></span></p>
 <p>第八集 传教士关卡，还是老毛病，铺垫太少，感觉莫名其妙反派就看上了艾丽，要给她传教。当然最后被暴cei。</p>
 <p>第九集 最终集，这集几乎完全还原了乔尔大屠杀事件。<br>
 但感受完全不如当初通关游戏时炽烈。</p>
@@ -279,8 +243,8 @@ em&hellip;可能为第二季铺垫吧，不过我不会看第二季。🙃</p>
 这么做第二部确实会更“合理”了，但第一季结尾的冲击感也大大降低。<br>
 我只能说幸亏当年第一时间通关了part 1，且后来没有预购part 2。</p>
 <p>最后吹一波衣柜字幕组，用心拓展了细节。</p>
-<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663241779003678721-1.webp" class="film-img-link" data-w="1200" data-h="674"><img src="/film/2023-05-27-1662453035254304772/1663241779003678721-1.webp" width="1200" height="674" alt="" loading="lazy"></a></span></p>
-<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663241779003678721-2.webp" class="film-img-link" data-w="1200" data-h="629"><img src="/film/2023-05-27-1662453035254304772/1663241779003678721-2.webp" width="1200" height="629" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663241779003678721-1.webp" class="film-img-link" data-w="1200" data-h="674" style="--img-w:1200px;--img-r:1.780415"><img src="/film/2023-05-27-1662453035254304772/1663241779003678721-1.webp" width="1200" height="674" alt="" loading="lazy"></a></span></p>
+<p><span class="film-img is-landscape"><a href="/film/2023-05-27-1662453035254304772/1663241779003678721-2.webp" class="film-img-link" data-w="1200" data-h="629" style="--img-w:1200px;--img-r:1.907790"><img src="/film/2023-05-27-1662453035254304772/1663241779003678721-2.webp" width="1200" height="629" alt="" loading="lazy"></a></span></p>
 <p><a href="https://x.com/codatail/status/1662453035254304772" target="_blank" rel="noopener">查看原推</a></p>
 
           </div>
@@ -473,7 +437,7 @@ em&hellip;可能为第二季铺垫吧，不过我不会看第二季。🙃</p>
     <a href="https://github.com/miiiku/hugo-theme-kagome" target="_blank" rel="noopener noreferrer author">kagome</a>
   </p>
 
-  <p>
+  <p class="footer-theme-bar">
     <a href="javascript:;" id="theme-light">🌞 浅色</a>
     <a href="javascript:;" id="theme-dark">🌛 深色</a>
     <a href="javascript:;" id="palette-toggle">🎨 切换配色</a>
