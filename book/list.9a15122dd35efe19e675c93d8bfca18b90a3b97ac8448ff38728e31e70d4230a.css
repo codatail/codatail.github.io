@@ -1,0 +1,29 @@
+.cd-bookmark {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --focus-ring: #0a84ff;
+}
+.hero-author { margin-top: -6px; color: rgba(255,255,255,.72); font-size: 17px; font-weight: 500; line-height: 1.4; }
+@media (min-width: 820px) {
+  .hero-title.long-book-title { font-size: calc(var(--hero-title-size) * .72); line-height: 1.2; }
+}
+@media (width < 820px) {
+  .hero-author { margin-top: -8px; font-size: 15px; }
+}
+.article-list.book-waterfall { position: relative; display: block; }
+.book-waterfall .article-item { position: absolute; min-width: 0; }
+.book-waterfall .article-item .article-card { height: 100%; }
+.book-waterfall .article-card .card-pblur { height: 170px; }
+.book-waterfall.is-narrow .article-card .card-pblur { height: 140px; }
+.book-waterfall.is-narrow .article-card .card-text { left: 14px; right: 12px; bottom: 14px; }
+.book-waterfall.is-narrow .article-card .card-text--title { font-size: 17px; }
+
+/* 预留给将来的书评分页 */
+.pagination-container.book-pagination .pagination-list li span[aria-current="page"] {
+  height: 28px;
+  min-width: 44px;
+  border-radius: 4px 0 0 4px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  mask: radial-gradient(circle at calc(100% - 9px) 50%, transparent 2.5px, black 2.5px);
+  background: var(--apple-pill-bg);
+  color: var(--apple-pill-fg);
+}

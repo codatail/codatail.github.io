@@ -1,0 +1,29 @@
+
+/* ---------- L · Bookmark (needs data-cd-bookmark="raden | brass | cloth") ---------- */
+.cd-bookmark {
+  --bm-ink: #23201c;
+  position: relative; display: inline-flex; align-items: center; gap: 10px; flex: none; box-sizing: border-box;
+  height: 36px; padding: 0 24px 0 34px; white-space: nowrap; color: var(--bm-ink);
+  font: 600 13px/17px var(--font-sans); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform: translateY(calc(var(--a, 0) * -2px)) rotate(var(--rz, 0deg)) skewX(var(--sk, 0deg)) scale(calc(1 + var(--a, 0) * .03));
+}
+.cd-bookmark:hover { color: var(--bm-ink); text-decoration: none; }
+.cd-bookmark:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+/* 投影单独一层：不要给整个按钮加 filter，否则转动时会变糊；也不要用 perspective / rotateX，浏览器会按低精度画，发糊 */
+.cd-bookmark::before { content: ""; position: absolute; inset: 5px 5px 1px 3px; border-radius: 4px 12px 12px 4px; pointer-events: none; box-shadow: 0 8px 14px rgba(0, 0, 0, .5), 0 2px 4px rgba(0, 0, 0, .35); }
+.cd-bookmark__face { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cd-bookmark__tassel { position: absolute; left: calc(100% - 41.5px); top: -32px; width: 92px; height: 100px; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .35)); }
+.cd-bookmark__serial { position: relative; font-size: 9.5px; font-weight: 700; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+.cd-bookmark__label { position: relative; display: flex; align-items: center; gap: 3px; }
+.cd-bookmark[data-cd-bookmark="raden"] .cd-bookmark__serial { opacity: .78; }
+.cd-bookmark[data-cd-bookmark="raden"].is-dark { --bm-ink: #f3e3bd; text-shadow: 0 0 5px rgba(0, 0, 0, .9); }
+.cd-bookmark[data-cd-bookmark="brass"] { --bm-ink: #1a0f02; text-shadow: 0 .6px 0 rgba(255, 238, 190, .62); }
+.cd-bookmark[data-cd-bookmark="brass"].is-dark { --bm-ink: #f1d59a; text-shadow: 0 -.6px 0 rgba(0, 0, 0, .75); }
+.cd-bookmark[data-cd-bookmark="cloth"], .cd-bookmark[data-cd-bookmark="cloth"].is-dark { --bm-ink: #f4d592; }
+.cd-bookmark[data-cd-bookmark="cloth"] .cd-bookmark__serial, .cd-bookmark[data-cd-bookmark="cloth"] .cd-bookmark__label > span {
+  background: linear-gradient(100deg, #c9974a 0%, #f6dc9c calc(var(--gx, 30%) - 22%), #fffbe6 var(--gx, 30%), #f0cf88 calc(var(--gx, 30%) + 24%), #bf8b3f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* 脚本没跑起来或没有 WebGL 时的兜底：纯色切角，字照样看得清 */
+.cd-bookmark:not(.is-ready) .cd-bookmark__face, .cd-bookmark:not(.is-ready):not(:has(canvas))::after { background: #efece6; clip-path: polygon(0 0, calc(100% - 9.5px) 0, 100% 9.5px, 100% calc(100% - 9.5px), calc(100% - 9.5px) 100%, 0 100%); }
+.cd-bookmark:not(.is-ready):not(:has(canvas))::after { content: ""; position: absolute; inset: 0; z-index: -1; }
