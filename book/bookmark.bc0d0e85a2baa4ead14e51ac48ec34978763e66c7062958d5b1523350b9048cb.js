@@ -9,7 +9,7 @@ window.CodaUI.isDark = () => {
    材质用 WebGL 着色器逐像素算光，流苏是 2D 物理。平时静止、不占 CPU，只有鼠标在上面时才逐帧画。 */
 (()=>{
 const FS=`precision highp float;
-uniform vec2 R;uniform float S,M,D;uniform vec2 U;uniform float A;uniform vec2 Z;
+uniform vec2 R;uniform float S,M,D;uniform vec2 U;uniform float A;uniform vec2 Z;uniform vec3 uCl;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+7.1));}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -52,7 +52,7 @@ void main(){
    float dn2=.30*smoothstep(1.,.20,p.x/Z.x);float on2=step(id2,dn2)*(1.-step(id,dens))*smoothstep(.34,.20,v2.w);vec3 sp2=spec(id2*3.+dot(h2(v2.xy)*2.-1.,t)*2.);c=mix(c,mix(vec3(.35,.75,.72),vec3(.85,.55,.85),sp2.r)*(.55+.9*pow(max(dot(normalize(vec3((h2(v2.xy)*2.-1.)*.4,1.)),H),0.),30.)*A),on2*.9);
    c=mix(c,vec3(.86,.66,.34)*(.62+.9*pow(max(dot(vec3(0,0,1),H),0.),16.)*A+.15),fr);}
  }else if(M<1.5){ /* 黄铜：左边是车出来的年轮纹，右边横向拉丝 */
-  vec2 o=vec2(17.,Z.y*.5);vec2 q=p-o;float r=length(q);float disc=smoothstep(.45/S,-.45/S,r-12.2);
+  vec2 o=vec2(12.5,Z.y*.5);vec2 q=p-o;float r=length(q);float disc=smoothstep(.45/S,-.45/S,r-6.2);
   float br=fbm(vec2(p.x*.035,p.y*5.5))*.65+fbm(vec2(p.x*.16+4.,p.y*11.))*.35;
   vec2 T=vec2(1.,0.);float an=atan(q.y,q.x);vec2 Tr=vec2(-q.y,q.x)/max(r,.01);
   vec3 h=normalize(vec3((Lp.xy-p)*vec2(.028,.045)+(vec2(-.10,-.16)),1.));
@@ -63,16 +63,16 @@ void main(){
   vec3 flat_=mix(md,lo,(1.-br)*.62);flat_=mix(flat_,hi,clamp(sA*.55*br*1.35+s1*.85*br*1.3,0.,1.));
   flat_*=1.06-.24*(p.y/Z.y);
   vec3 dsc=mix(lo*1.05,md,.35+.35*gv);dsc=mix(dsc,hi*1.03,clamp((s2*.95+s3*.7)*(.55+.5*gv),0.,1.));dsc*=.82+.18*gv;
-  c=mix(flat_,dsc,disc);float rg=line(r-12.4,.42);c=mix(c,lo*.55,rg*.85);c+=hi*line(r-13.0,.22)*.35;
+  c=mix(flat_,dsc,disc);float rg=line(r-6.4,.42);c=mix(c,lo*.55,rg*.85);c+=hi*line(r-7.0,.22)*.35;
   float gro=fr;c=mix(c,lo*.62,gro*.75);c+=hi*line(d+2.55,.2)*.18;
   vec3 gold=vec3(.93,.72,.38);if(D>.5){c=mix(c,gold*(.55+.75*s1+.35*sA),fr);c=mix(c,gold*(.6+.7*s2),rg*.9);}
  }else{ /* 烫金布面 */
   vec2 w=p*1.55;float wx=sin(w.x*3.1416),wy=sin(w.y*3.1416);float ov=step(0.,sin(w.x*3.1416)*sin(w.y*3.1416));
   float th=mix(abs(wx),abs(wy),ov)*(.75+.5*vn(floor(w)*vec2(.9,.2)+.5));
-  vec3 cl=D<.5?vec3(.47,.075,.072):vec3(.055,.085,.135);c=cl*(.62+.55*th)*(1.05-.22*p.y/Z.y)+cl*.35*fbm(p*.12);
-  vec2 q=p-vec2(17.,Z.y*.5);float r=length(q),an=atan(q.y,q.x);
+  vec3 cl=uCl;c=cl*(.62+.55*th)*(1.05-.22*p.y/Z.y)+cl*.35*fbm(p*.12);
+  vec2 q=p-vec2(12.5,Z.y*.5);float r=length(q),an=atan(q.y,q.x);
   float mo=0.;for(int i=0;i<6;i++){float k=float(i);float rr=3.0+k*1.9;mo=max(mo,line(r-rr-.35*sin(an*3.+k*1.7),.30)*step(.13,abs(fract((an+k*.9)/6.28318*1.)-.5)));}
-  mo=max(mo,smoothstep(1.35,1.05,r))*step(r,13.6);
+  mo=max(mo,smoothstep(1.35,1.05,r))*step(r,7.6);
   float gl=max(mo,max(line(d+3.2,.42),line(d+4.8,.16)));
   float ft=.5+.5*fbm(p*1.3);float sA=exp(-pow((p.x/Z.x+p.y/Z.y*.25-.34)/.2,2.));float sB=exp(-pow(length((p-U*Z)*vec2(.75,1.))/22.,2.))*A;
   vec3 go=mix(vec3(.52,.33,.12),vec3(1.,.86,.52),clamp(ft*.55+sA*.45+sB*.9,0.,1.));go+=vec3(1.,.95,.8)*pow(sB,3.)*.45;c=mix(c,go,gl);c*=1.-.35*(1.-gl)*smoothstep(.9,.2,abs(d+3.2))*.5;
@@ -86,8 +86,10 @@ function init(){cv=document.createElement('canvas');gl=cv.getContext('webgl',{pr
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
- 'RSMDUAZ'.split('').forEach(n=>un[n]=gl.getUniformLocation(pr,n));return true}
+ ['R','S','M','D','U','A','Z','uCl'].forEach(n=>un[n]=gl.getUniformLocation(pr,n));return true}
 const MODE={raden:0,brass:1,cloth:2};
+/* 布面的底色 [浅色, 深色]，用 data-cloth 选；不写就是原来的朱砂 / 藏青 */
+const CLOTH={cinnabar:[[.47,.075,.072],[.055,.085,.135]],teal:[[.035,.235,.27],[.022,.125,.15]]};
 /* 深色怎么判断：先看按钮自己的 data-tone，再看 CodaUI.isDark（你的软件可以覆盖它），默认认 <html data-theme="dark"> */
 const isDark=el=>el.dataset.tone?el.dataset.tone==='dark':!!window.CodaUI.isDark(el);
 const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,7 +104,7 @@ class Mark{
    for(let q=0;q<3;q++){const s=dt/3;this.av+=((REST-this.ang)*70-this.av*4.6)*s;this.ang+=this.av*s;if(this.ang>1.35){this.ang=1.35;this.av*=-.25}if(this.ang<-.55){this.ang=-.55;this.av*=-.25}this.a2v+=((this.ang-this.a2)*120-this.a2v*8)*s;this.a2+=this.a2v*s}
    this.draw();const m=Math.abs(this.av)+Math.abs(this.a2v)+Math.abs(this.ag-this.a)+Math.abs(this.g[0]-this.u[0])+Math.abs(this.g[1]-this.u[1]);if(m>.03)this.run=requestAnimationFrame(f);else{this.run=0;this.ang=this.a2=REST;this.av=this.a2v=0;this.u=[...this.g];this.a=this.ag;this.draw()}};this.run=requestAnimationFrame(f)}
  draw(){const el=this.el,w=el.offsetWidth,h=el.offsetHeight;if(!w)return;const s=Math.min(8,(devicePixelRatio||1)*(+el.dataset.zoom||1));const W=Math.round(w*s),H=Math.round(h*s),dk=isDark(el);
-  if(gl||init()){cv.width=W;cv.height=H;gl.viewport(0,0,W,H);gl.uniform2f(un.R,W,H);gl.uniform1f(un.S,s);gl.uniform1f(un.M,MODE[el.dataset.cdBookmark]||0);gl.uniform1f(un.D,dk?1:0);gl.uniform2f(un.U,this.u[0],this.u[1]);gl.uniform1f(un.A,this.a);gl.uniform2f(un.Z,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(gl||init()){cv.width=W;cv.height=H;gl.viewport(0,0,W,H);gl.uniform2f(un.R,W,H);gl.uniform1f(un.S,s);gl.uniform1f(un.M,MODE[el.dataset.cdBookmark]||0);gl.uniform1f(un.D,dk?1:0);gl.uniform2f(un.U,this.u[0],this.u[1]);gl.uniform1f(un.A,this.a);gl.uniform2f(un.Z,w,h);gl.uniform3f(un.uCl,...(CLOTH[el.dataset.cloth]||CLOTH.cinnabar)[dk?1:0]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
    if(this.c.width!==W)this.c.width=W;if(this.c.height!==H)this.c.height=H;const x=this.c.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(cv,0,0);el.classList.add('is-ready')}
   el.classList.toggle('is-dark',dk);el.style.setProperty('--rz',((this.u[0]-.5)*2.4*(this.u[1]-.2)*this.a).toFixed(3)+'deg');el.style.setProperty('--sk',((.5-this.u[0])*3.2*this.a).toFixed(3)+'deg');el.style.setProperty('--a',this.a.toFixed(3));el.style.setProperty('--gx',(this.u[0]*100).toFixed(1)+'%');
   this.tassel(s,dk)}
